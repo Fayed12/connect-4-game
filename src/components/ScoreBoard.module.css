@@ -1,0 +1,175 @@
+/**
+ * ScoreBoard.module.css
+ * Score cards, turn indicator, move counter — all using CSS variables.
+ */
+
+/* ── Container ──────────────────────────────────────────────────────────── */
+.scoreBoard {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 430px;
+}
+
+/* ── Score cards row ────────────────────────────────────────────────────── */
+.scores {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+/* ── Individual score card ──────────────────────────────────────────────── */
+.scoreCard {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: var(--score-bg);
+  border: 1.5px solid var(--score-border);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-card);
+  transition:
+    background 0.35s ease,
+    border-color 0.35s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.humanCard:hover {
+  box-shadow: 0 4px 24px rgba(204, 34, 0, 0.20), 0 0 0 1px rgba(204, 34, 0, 0.16);
+  transform: translateY(-1px);
+}
+
+.aiCard:hover {
+  box-shadow: 0 4px 24px rgba(200, 117, 10, 0.20), 0 0 0 1px rgba(200, 117, 10, 0.16);
+  transform: translateY(-1px);
+}
+
+.drawCard:hover {
+  box-shadow: 0 4px 24px rgba(120, 80, 30, 0.14);
+  transform: translateY(-1px);
+}
+
+/* ── Player dot ─────────────────────────────────────────────────────────── */
+.playerDot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── Score info ─────────────────────────────────────────────────────────── */
+.scoreInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.scoreLabel {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--score-label);
+}
+
+.scoreValue {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--score-value);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.35s ease;
+}
+
+/* ── Turn row ───────────────────────────────────────────────────────────── */
+.turnRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* ── Turn indicator pill ────────────────────────────────────────────────── */
+.turnIndicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  flex: 1;
+  transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.humanTurn {
+  background: rgba(204, 34, 0, 0.12);
+  border: 1.5px solid rgba(204, 34, 0, 0.32);
+  color: #cc2200;
+}
+
+.aiTurn {
+  background: rgba(200, 117, 10, 0.10);
+  border: 1.5px solid rgba(200, 117, 10, 0.32);
+  color: #a85f00;
+}
+
+/* dark mode overrides for turn colors */
+[data-theme="dark"] .humanTurn { color: #ff7a5a; }
+[data-theme="dark"] .aiTurn    { color: #e0a035; }
+
+/* ── Colored dot inside indicator ───────────────────────────────────────── */
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── Move counter ───────────────────────────────────────────────────────── */
+.moveCounter {
+  font-size: 0.78rem;
+  color: var(--turn-move-color);
+  white-space: nowrap;
+  padding: 8px 14px;
+  background: var(--turn-move-bg);
+  border: 1px solid var(--turn-move-border);
+  border-radius: 10px;
+  transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+}
+
+.moveCounter strong {
+  color: var(--accent);
+}
+
+/* ── AI thinking animation ──────────────────────────────────────────────── */
+.thinking {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #a85f00;
+}
+
+[data-theme="dark"] .thinking { color: #e0a035; }
+
+.thinkingDot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: bounce 0.9s infinite ease-in-out;
+}
+
+.thinkingDot:nth-child(2) { animation-delay: 0.18s; }
+.thinkingDot:nth-child(3) { animation-delay: 0.36s; }
+
+@keyframes bounce {
+  0%, 80%, 100% { transform: scale(0.7); opacity: 0.4; }
+  40%            { transform: scale(1.2); opacity: 1;   }
+}

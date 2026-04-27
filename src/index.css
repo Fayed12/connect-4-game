@@ -1,0 +1,236 @@
+/**
+ * index.css
+ * Global CSS reset, typography, and dual-theme CSS custom properties.
+ *
+ * Light theme → warm white + brown (default)
+ * Dark theme  → espresso + golden-brown
+ *
+ * Theme is toggled via [data-theme="dark"] on <html>.
+ */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   LIGHT THEME (default) — White / Warm Brown
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  /* Backgrounds */
+  --bg:            #faf7f2;
+  --bg-secondary:  #f0e8db;
+
+  /* Surfaces (cards, panels) */
+  --surface:       rgba(255, 255, 255, 0.88);
+  --surface-2:     rgba(240, 230, 215, 0.80);
+  --surface-board: rgba(205, 170, 125, 0.22);
+  --surface-board-2: rgba(185, 148, 100, 0.28);
+  --surface-btn:   rgba(139, 90, 43, 0.12);
+  --surface-btn-hover: rgba(139, 90, 43, 0.22);
+
+  /* Borders */
+  --border:        rgba(139, 90, 43, 0.20);
+  --border-strong: rgba(139, 90, 43, 0.40);
+
+  /* Typography */
+  --text:          #2c1810;
+  --text-muted:    rgba(100, 65, 30, 0.60);
+  --text-soft:     rgba(120, 80, 40, 0.75);
+
+  /* Accent / brand */
+  --accent:        #8b5a2b;
+  --accent-light:  #c8913a;
+  --accent-glow:   rgba(139, 90, 43, 0.30);
+
+  /* Board hole */
+  --hole-bg:       rgba(220, 195, 165, 0.65);
+  --hole-shadow:   rgba(80, 40, 10, 0.45);
+
+  /* Drop button */
+  --drop-btn-bg:   rgba(190, 145, 90, 0.20);
+  --drop-btn-border: rgba(160, 110, 55, 0.28);
+  --drop-btn-color: rgba(100, 60, 20, 0.70);
+  --drop-btn-hover-bg: rgba(160, 110, 55, 0.35);
+  --drop-btn-hover-border: rgba(139, 90, 43, 0.55);
+  --drop-btn-hover-color: rgba(70, 35, 8, 0.90);
+
+  /* Col highlight */
+  --col-highlight: rgba(180, 130, 70, 0.14);
+
+  /* Scorecard */
+  --score-bg:      rgba(255, 255, 255, 0.80);
+  --score-border:  rgba(139, 90, 43, 0.18);
+  --score-label:   rgba(120, 80, 40, 0.60);
+  --score-value:   #2c1810;
+  --turn-move-bg:  rgba(245, 235, 220, 0.65);
+  --turn-move-border: rgba(139, 90, 43, 0.18);
+  --turn-move-color: rgba(120, 80, 40, 0.65);
+
+  /* Orb colors */
+  --orb1: #c8913a;
+  --orb2: #8b5a2b;
+  --orb3: #d4a574;
+  --orb-opacity: 0.10;
+
+  /* Scrollbar */
+  --scrollbar-track: rgba(220, 200, 175, 0.50);
+  --scrollbar-thumb: rgba(139, 90, 43, 0.35);
+  --scrollbar-hover: rgba(139, 90, 43, 0.55);
+
+  /* Shadows */
+  --shadow-board:  0 8px 40px rgba(100, 55, 10, 0.20);
+  --shadow-card:   0 4px 20px rgba(80, 40, 10, 0.14);
+  --shadow-modal:  0 24px 80px rgba(60, 25, 5, 0.35);
+
+  /* Modal overlay */
+  --overlay-bg:    rgba(240, 225, 200, 0.55);
+
+  /* Misc */
+  --badge-bg:      rgba(139, 90, 43, 0.10);
+  --badge-border:  rgba(139, 90, 43, 0.22);
+  --badge-color:   rgba(100, 60, 20, 0.70);
+  --legend-sep:    rgba(139, 90, 43, 0.40);
+  --subtitle:      rgba(120, 80, 40, 0.55);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DARK THEME — Espresso / Golden-Brown
+   ═══════════════════════════════════════════════════════════════════════════ */
+[data-theme="dark"] {
+  /* Backgrounds */
+  --bg:            #120a03;
+  --bg-secondary:  #1e1008;
+
+  /* Surfaces */
+  --surface:       rgba(42, 22, 8, 0.92);
+  --surface-2:     rgba(55, 30, 10, 0.88);
+  --surface-board: rgba(35, 18, 5, 0.94);
+  --surface-board-2: rgba(22, 11, 2, 0.97);
+  --surface-btn:   rgba(100, 60, 20, 0.22);
+  --surface-btn-hover: rgba(130, 80, 28, 0.38);
+
+  /* Borders */
+  --border:        rgba(180, 120, 55, 0.22);
+  --border-strong: rgba(200, 145, 70, 0.42);
+
+  /* Typography */
+  --text:          #f5ede0;
+  --text-muted:    rgba(210, 175, 130, 0.60);
+  --text-soft:     rgba(220, 185, 140, 0.75);
+
+  /* Accent / brand */
+  --accent:        #c8913a;
+  --accent-light:  #e0b060;
+  --accent-glow:   rgba(200, 145, 58, 0.30);
+
+  /* Board hole */
+  --hole-bg:       rgba(8, 4, 1, 0.72);
+  --hole-shadow:   rgba(0, 0, 0, 0.75);
+
+  /* Drop button */
+  --drop-btn-bg:   rgba(90, 52, 18, 0.28);
+  --drop-btn-border: rgba(160, 105, 45, 0.25);
+  --drop-btn-color: rgba(200, 155, 90, 0.65);
+  --drop-btn-hover-bg: rgba(140, 88, 28, 0.42);
+  --drop-btn-hover-border: rgba(200, 145, 65, 0.58);
+  --drop-btn-hover-color: rgba(240, 200, 140, 0.92);
+
+  /* Col highlight */
+  --col-highlight: rgba(180, 120, 50, 0.12);
+
+  /* Scorecard */
+  --score-bg:      rgba(42, 22, 8, 0.75);
+  --score-border:  rgba(180, 120, 55, 0.18);
+  --score-label:   rgba(200, 160, 110, 0.65);
+  --score-value:   #f5ede0;
+  --turn-move-bg:  rgba(30, 15, 4, 0.55);
+  --turn-move-border: rgba(140, 90, 35, 0.20);
+  --turn-move-color: rgba(190, 150, 100, 0.65);
+
+  /* Orb colors */
+  --orb1: #8b5a2b;
+  --orb2: #c8913a;
+  --orb3: #6b3f1a;
+  --orb-opacity: 0.18;
+
+  /* Scrollbar */
+  --scrollbar-track: rgba(25, 12, 3, 0.70);
+  --scrollbar-thumb: rgba(160, 105, 45, 0.42);
+  --scrollbar-hover: rgba(200, 145, 65, 0.58);
+
+  /* Shadows */
+  --shadow-board:  0 8px 40px rgba(0, 0, 0, 0.60);
+  --shadow-card:   0 4px 20px rgba(0, 0, 0, 0.40);
+  --shadow-modal:  0 24px 80px rgba(0, 0, 0, 0.75);
+
+  /* Modal overlay */
+  --overlay-bg:    rgba(5, 2, 0, 0.85);
+
+  /* Misc */
+  --badge-bg:      rgba(160, 100, 35, 0.15);
+  --badge-border:  rgba(180, 120, 55, 0.25);
+  --badge-color:   rgba(210, 165, 100, 0.72);
+  --legend-sep:    rgba(160, 110, 55, 0.42);
+  --subtitle:      rgba(195, 155, 105, 0.58);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   GLOBAL RESET
+   ═══════════════════════════════════════════════════════════════════════════ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+  min-height: 100dvh;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+button {
+  font-family: inherit;
+  outline: none;
+  background: none;
+  border: none;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+ul, ol { list-style: none; }
+
+img, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* ── Custom scrollbar ─────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-hover); }
+
+/* ── Selection color ─────────────────────────────────────────────────────── */
+::selection {
+  background: var(--accent-glow);
+  color: var(--text);
+}

@@ -1,0 +1,286 @@
+/**
+ * App.module.css
+ * Global layout, animated background orbs, header, legend, and winner modal.
+ * All colors use CSS custom properties — supports light/dark theme toggle.
+ */
+
+/* ── Root app container ──────────────────────────────────────────────────── */
+.app {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.35s ease;
+}
+
+/* ── Animated background orbs ────────────────────────────────────────────── */
+.bgOrb1,
+.bgOrb2,
+.bgOrb3 {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(90px);
+  opacity: var(--orb-opacity);
+}
+
+.bgOrb1 {
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, var(--orb1), transparent 70%);
+  top: -120px;
+  left: -140px;
+  animation: floatOrb 14s ease-in-out infinite;
+}
+
+.bgOrb2 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, var(--orb2), transparent 70%);
+  bottom: -80px;
+  right: -100px;
+  animation: floatOrb 18s ease-in-out infinite reverse;
+}
+
+.bgOrb3 {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, var(--orb3), transparent 70%);
+  bottom: 10%;
+  left: 10%;
+  animation: floatOrb 22s ease-in-out infinite 5s;
+}
+
+@keyframes floatOrb {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(30px, -40px) scale(1.05); }
+  66%       { transform: translate(-20px, 30px) scale(0.95); }
+}
+
+/* ── Main content column ─────────────────────────────────────────────────── */
+.main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  max-width: 500px;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+.header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.headerTop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  position: relative;
+}
+
+.badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--badge-color);
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  padding: 5px 14px;
+  border-radius: 50px;
+}
+
+.title {
+  font-size: clamp(2rem, 6vw, 2.8rem);
+  font-weight: 900;
+  margin: 0;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+/* Red piece → Human */
+.titleRed {
+  color: #cc2200;
+  text-shadow: 0 0 28px rgba(200, 50, 0, 0.35);
+}
+
+/* Yellow/golden piece → AI */
+.titleYellow {
+  color: #c8750a;
+  text-shadow: 0 0 28px rgba(200, 120, 10, 0.35);
+}
+
+.titleAi {
+  color: var(--text-soft);
+  font-size: 0.65em;
+  font-weight: 700;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--subtitle);
+  letter-spacing: 0.06em;
+  font-weight: 500;
+}
+
+/* ── Legend ──────────────────────────────────────────────────────────────── */
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legendDot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.red    { background: #cc2200; box-shadow: 0 0 6px rgba(200, 34, 0, 0.6); }
+.yellow { background: #c8750a; box-shadow: 0 0 6px rgba(200, 120, 10, 0.6); }
+
+.legendSep {
+  color: var(--legend-sep);
+  font-style: italic;
+}
+
+/* ── Winner modal overlay ────────────────────────────────────────────────── */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay-bg);
+  backdrop-filter: blur(10px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Modal card ──────────────────────────────────────────────────────────── */
+.modal {
+  background: var(--surface);
+  border: 1.5px solid var(--modal-color, var(--border-strong));
+  border-radius: 24px;
+  padding: 44px 48px;
+  max-width: 380px;
+  width: 100%;
+  text-align: center;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    var(--shadow-modal);
+  animation: popIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  transition: background 0.35s ease, border-color 0.35s ease;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+.modalEmoji { font-size: 3.2rem; line-height: 1; }
+
+.modalTitle {
+  font-size: 1.8rem;
+  font-weight: 900;
+  margin: 0;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.modalSub {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  max-width: 260px;
+}
+
+/* ── Modal buttons ───────────────────────────────────────────────────────── */
+.modalActions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+  width: 100%;
+}
+
+.modalBtn {
+  flex: 1;
+  padding: 14px 20px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+  border: 1.5px solid transparent;
+}
+
+.modalBtn:hover { transform: translateY(-2px); }
+
+.modalBtnPrimary {
+  background: var(--accent);
+  border-color: var(--accent-light);
+  color: #fff;
+  box-shadow: 0 4px 18px var(--accent-glow);
+}
+
+.modalBtnPrimary:hover {
+  box-shadow: 0 6px 28px var(--accent-glow);
+  filter: brightness(1.1);
+}
+
+.modalBtnSecondary {
+  background: var(--surface-2);
+  border-color: var(--border);
+  color: var(--text-muted);
+}
+
+.modalBtnSecondary:hover {
+  background: var(--bg-secondary);
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 520px) {
+  .app { padding: 16px 12px; }
+  .main { gap: 18px; }
+  .modal { padding: 32px 24px; }
+}

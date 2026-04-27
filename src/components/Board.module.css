@@ -1,0 +1,118 @@
+/**
+ * Board.module.css
+ * Board grid and drop-button bar — themed with CSS variables.
+ */
+
+/* ── Outer wrapper ──────────────────────────────────────────────────────── */
+.boardWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+/* ── The 4×4 grid ───────────────────────────────────────────────────────── */
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, 90px);
+  grid-template-rows: repeat(4, 90px);
+  gap: 10px;
+  padding: 18px;
+  background: linear-gradient(
+    145deg,
+    var(--surface-board) 0%,
+    var(--surface-board-2) 100%
+  );
+  border-radius: 20px 20px 0 0;
+  border: 1.5px solid var(--border);
+  border-bottom: none;
+  box-shadow:
+    var(--shadow-board),
+    0 0 0 1px rgba(255, 255, 255, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(12px);
+  position: relative;
+  transition: background 0.35s ease, border-color 0.35s ease;
+}
+
+/* ── Cell wrapper (one per grid cell) ───────────────────────────────────── */
+.cellWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.18s ease;
+  position: relative;
+}
+
+/* ── Column hover highlight ─────────────────────────────────────────────── */
+.colHighlight {
+  background: var(--col-highlight);
+  border-radius: 50%;
+}
+
+/* ── Drop buttons bar ───────────────────────────────────────────────────── */
+.dropButtons {
+  display: grid;
+  grid-template-columns: repeat(4, 90px);
+  gap: 10px;
+  padding: 10px 18px 14px;
+  background: linear-gradient(
+    145deg,
+    var(--surface-board) 0%,
+    var(--surface-board-2) 100%
+  );
+  border-radius: 0 0 20px 20px;
+  border: 1.5px solid var(--border);
+  border-top: 1px solid var(--border);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.14),
+    0 0 0 1px rgba(255, 255, 255, 0.03);
+  transition: background 0.35s ease, border-color 0.35s ease;
+}
+
+/* ── Individual drop button ─────────────────────────────────────────────── */
+.dropBtn {
+  width: 90px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--drop-btn-bg);
+  border: 1.5px solid var(--drop-btn-border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
+  color: var(--drop-btn-color);
+  font-size: 1rem;
+}
+
+.dropBtn:hover:not(:disabled),
+.dropBtnActive {
+  background: var(--drop-btn-hover-bg);
+  border-color: var(--drop-btn-hover-border);
+  color: var(--drop-btn-hover-color);
+  box-shadow: 0 0 16px var(--accent-glow);
+  transform: translateY(-2px);
+}
+
+.dropBtn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ── Arrow icon ─────────────────────────────────────────────────────────── */
+.arrow {
+  display: inline-block;
+  transition: transform 0.15s ease;
+  font-size: 0.9rem;
+}
+
+.dropBtn:hover:not(:disabled) .arrow,
+.dropBtnActive .arrow {
+  transform: translateY(3px);
+}
